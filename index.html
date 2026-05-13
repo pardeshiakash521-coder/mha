@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilled Escapes of Maharashtra</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-bg: #eef2f3;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --accent: #0097e6;
+            --accent-hover: #00a8ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header using your local header image */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/header-bg.jpg') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .card-desc {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            flex-grow: 1;
+            text-align: justify;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Hidden Info Tab for Specialties */
+        .specialty-tab {
+            max-height: 0;
+            overflow: hidden;
+            background: #f1f8ff;
+            padding: 0 25px;
+            transition: max-height 0.4s ease-out, padding 0.4s ease;
+        }
+
+        .specialty-tab.active {
+            max-height: 250px;
+            padding: 20px 25px;
+            border-top: 1px solid #e1e8ed;
+        }
+
+        .specialty-tab h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Chilled Escapes of Maharashtra</h1>
+        <p>Explore the coolest hill stations of the Sahyadris, featuring breathtaking views and unique local specialties.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Place 1: Mahabaleshwar -->
+        <div class="card">
+            <!-- Using Local Image -->
+            <img src="images/mahabaleshwar.jpg" alt="Mahabaleshwar Scenery" class="card-img">
+            <div class="card-content">
+                <h2 class="card-title">Mahabaleshwar</h2>
+                <p class="card-desc">The Queen of Maharashtra Hill Stations. Located in the Western Ghats, it features dense evergreen forests, majestic waterfalls, and stunning cliff-side viewpoints like Arthur's Seat.</p>
+                <button class="btn" onclick="toggleSpecialty('maha-spec')">View Specialty Info</button>
+            </div>
+            <div id="maha-spec" class="specialty-tab">
+                <h4>⭐ The Specialty:</h4>
+                <p>Famous for its massive, sweet strawberry farms (accounting for over 80% of India's strawberries), Mapro Garden, and being the origin point of the sacred Krishna River.</p>
+            </div>
+        </div>
+
+        <!-- Place 2: Matheran -->
+        <div class="card">
+            <!-- Using Local Image -->
+            <img src="images/matheran.jpg" alt="Matheran Scenery" class="card-img">
+            <div class="card-content">
+                <h2 class="card-title">Matheran</h2>
+                <p class="card-desc">A peaceful, eco-friendly retreat located on the Western Ghats range. With its distinctive red laterite earth trails and lush green jungles, it offers a purely natural environment.</p>
+                <button class="btn" onclick="toggleSpecialty('matheran-spec')">View Specialty Info</button>
+            </div>
+            <div id="matheran-spec" class="specialty-tab">
+                <h4>⭐ The Specialty:</h4>
+                <p>It is Asia's ONLY automobile-free hill station! You can only explore it via walking, horseback riding, or taking the iconic narrow-gauge Heritage Toy Train through the mountains.</p>
+            </div>
+        </div>
+
+        <!-- Place 3: Lonavala -->
+        <div class="card">
+            <!-- Using Local Image -->
+            <img src="images/lonavala.jpg" alt="Lonavala Scenery" class="card-img">
+            <div class="card-content">
+                <h2 class="card-title">Lonavala & Khandala</h2>
+                <p class="card-desc">The twin jewels of the Sahyadri mountains. This is a highly popular weekend getaway known for its lush green valleys, historic forts, and roaring waterfalls during the monsoon season.</p>
+                <button class="btn" onclick="toggleSpecialty('lonavala-spec')">View Specialty Info</button>
+            </div>
+            <div id="lonavala-spec" class="specialty-tab">
+                <h4>⭐ The Specialty:</h4>
+                <p>Renowned for the ancient Buddhist rock-cut Karla and Bhaja Caves, the beautiful Tiger's Leap viewpoint, and eating the famous hard-candy sweet known as Lonavala Chikki.</p>
+            </div>
+        </div>
+
+        <!-- Place 4: Panchgani -->
+        <div class="card">
+            <!-- Using Local Image -->
+            <img src="images/panchgani.jpg" alt="Panchgani Scenery" class="card-img">
+            <div class="card-content">
+                <h2 class="card-title">Panchgani</h2>
+                <p class="card-desc">The Land of Five Hills. A scenic town boasting a relaxing, old-world colonial vibe, surrounded by coastal plains on one side and mountains on the other.</p>
+                <button class="btn" onclick="toggleSpecialty('panchgani-spec')">View Specialty Info</button>
+            </div>
+            <div id="panchgani-spec" class="specialty-tab">
+                <h4>⭐ The Specialty:</h4>
+                <p>Home to 'Table Land', the second-longest continuous volcanic mountain plateau in Asia. Due to the high altitude and flat surface, it is a massive hub for thrilling paragliding.</p>
+            </div>
+        </div>
+
+        <!-- Place 5: Bhandardara -->
+        <div class="card">
+            <!-- Using Local Image -->
+            <img src="images/bhandardara.jpg" alt="Bhandardara Scenery" class="card-img">
+            <div class="card-content">
+                <h2 class="card-title">Bhandardara</h2>
+                <p class="card-desc">A tranquil holiday resort village nestled near the Pravara River. It is the ultimate spot for nature lovers looking to escape the city noise and experience pristine water bodies.</p>
+                <button class="btn" onclick="toggleSpecialty('bhan-spec')">View Specialty Info</button>
+            </div>
+            <div id="bhan-spec" class="specialty-tab">
+                <h4>⭐ The Specialty:</h4>
+                <p>The premier destination for Lakeside Camping under the stars at Arthur Lake. It is also famous for hosting the spectacular pre-monsoon Kajwa Mahotsav (Fireflies Festival).</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Created with HTML, CSS, and JS | Exploring Maharashtra</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Function to toggle the specialty info tabs
+        function toggleSpecialty(tabId) {
+            // Get the specific tab we want to open/close
+            const tab = document.getElementById(tabId);
+            
+            // Check if it's already active
+            const isActive = tab.classList.contains('active');
+            
+            // Close all tabs first for a clean accordion effect
+            const allTabs = document.querySelectorAll('.specialty-tab');
+            allTabs.forEach(t => t.classList.remove('active'));
+
+            // If it wasn't active before, open it now
+            if (!isActive) {
+                tab.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
